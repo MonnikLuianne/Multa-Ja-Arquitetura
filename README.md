@@ -143,7 +143,7 @@ Cada microsserviço é organizado em camadas: `controller → service → reposi
 ## 📁 Estrutura do repositório
 
 ```
-multaja/
+Multa-Ja-Arquitetura/
 ├── docs/                    # Documento de arquitetura
 ├── eureka-server/           # Service Discovery
 ├── api-gateway/             # API Gateway + validação JWT
@@ -167,8 +167,8 @@ multaja/
 
 ```bash
 # 1. Clonar o repositório
-git clone https://github.com/MonnikLuianne/multaja.git
-cd multaja
+git clone https://github.com/MonnikLuianne/Multa-Ja-Arquitetura.git
+cd Multa-Ja-Arquitetura
 
 # 2. Subir todo o ambiente
 docker compose up --build
