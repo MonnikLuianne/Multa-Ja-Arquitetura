@@ -1,1 +1,111 @@
+# MultaJá — sobe todo o ambiente com:  docker compose up --build
+#
+# Portas expostas no computador:
+#   3000 frontend · 8080 API Gateway · 8761 painel do Eureka
+#   5433 / 5434 / 5435 bancos (para rodar os serviços fora do Docker durante o desenvolvimento)
+# Os microsserviços NÃO expõem porta: só são acessados pelo Gateway, dentro da rede Docker.
 
+x-postgres-health: &postgres-health
+  interval: 5s
+  timeout: 3s
+  retries: 10
+
+x-servico-env: &servico-env
+  EUREKA_URL: http://eureka-server:8761/eureka
+  DB_USERNAME: postgres
+  DB_PASSWORD: postgres
+  TZ: America/Fortaleza
+
+services:
+
+  # ---------- Bancos: um por microsserviço (shared-nothing) ----------
+  auth-db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: auth_db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports: ["5433:5432"]
+    volumes: [auth-data:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d auth_db"]
+      <<: *postgres-health
+
+  notificacao-db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: notificacao_db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports: ["5434:5432"]
+    volumes: [notificacao-data:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d notificacao_db"]
+      <<: *postgres-health
+
+  contestacao-db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: contestacao_db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports: ["5435:5432"]
+    volumes: [contestacao-data:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d contestacao_db"]
+      <<: *postgres-health
+
+  # ---------- Infraestrutura Spring Cloud ----------
+  eureka-server:
+    build: ./eureka-server
+    ports: ["8761:8761"]
+
+  api-gateway:
+    build: ./api-gateway
+    ports: ["8080:8080"]
+    environment:
+      EUREKA_URL: http://eureka-server:8761/eureka
+      JWT_SECRET: ${JWT_SECRET:-multaja-chave-secreta-para-jwt-com-32-bytes-ou-mais}
+      TZ: America/Fortaleza
+    depends_on: [eureka-server]
+
+  # ---------- Microsserviços ----------
+  auth-service:
+    build: ./auth-service
+    environment:
+      <<: *servico-env
+      DB_URL: jdbc:postgresql://auth-db:5432/auth_db
+      JWT_SECRET: ${JWT_SECRET:-multaja-chave-secreta-para-jwt-com-32-bytes-ou-mais}
+    depends_on:
+      auth-db: { condition: service_healthy }
+      eureka-server: { condition: service_started }
+
+  notificacao-service:
+    build: ./notificacao-service
+    environment:
+      <<: *servico-env
+      DB_URL: jdbc:postgresql://notificacao-db:5432/notificacao_db
+    depends_on:
+      notificacao-db: { condition: service_healthy }
+      eureka-server: { condition: service_started }
+
+  # Integrante 3: descomente quando a pasta contestacao-service tiver o projeto.
+  # contestacao-service:
+  #   build: ./contestacao-service
+  #   environment:
+  #     <<: *servico-env
+  #     DB_URL: jdbc:postgresql://contestacao-db:5432/contestacao_db
+  #   depends_on:
+  #     contestacao-db: { condition: service_healthy }
+  #     eureka-server: { condition: service_started }
+
+  # ---------- Frontend (React servido pelo Nginx) ----------
+  frontend:
+    build: ./frontend
+    ports: ["3000:80"]
+    depends_on: [api-gateway]
+
+volumes:
+  auth-data:
+  notificacao-data:
+  contestacao-data:
