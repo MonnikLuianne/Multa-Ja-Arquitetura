@@ -1,0 +1,27 @@
+/* Estilos globais. Cada tela tem o seu próprio CSS (ex.: pages/admin/admin.css). */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  color: #222;
+  background: #f5f7fa;
+  line-height: 1.5;
+}
+
+a {
+  color: #1d4ed8;
+}
+
+.pagina {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 24px 16px;
+}
+
+.texto-apagado {
+  color: #777;
+}

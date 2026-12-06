@@ -1,0 +1,36 @@
+server:
+  port: ${SERVER_PORT:8080}
+
+spring:
+  application:
+    name: api-gateway
+  cloud:
+    gateway:
+      # Os microsserviços já atendem em /api/..., então as rotas NÃO usam StripPrefix.
+      # lb://<nome> = endereço buscado no Eureka + balanceamento do Spring Cloud LoadBalancer.
+      # Não existe rota para /internal/**: essas rotas só são acessíveis dentro da rede Docker.
+      routes:
+        - id: auth-service
+          uri: lb://auth-service
+          predicates:
+            - Path=/api/auth/**
+        - id: notificacao-service
+          uri: lb://notificacao-service
+          predicates:
+            - Path=/api/notificacoes/**,/api/unidades/**
+        - id: contestacao-service
+          uri: lb://contestacao-service
+          predicates:
+            - Path=/api/contestacoes/**
+
+jwt:
+  # Precisa ser a mesma chave do auth-service.
+  secret: ${JWT_SECRET:multaja-chave-secreta-para-jwt-com-32-bytes-ou-mais}
+
+eureka:
+  client:
+    service-url:
+      defaultZone: ${EUREKA_URL:http://localhost:8761/eureka}
+    registry-fetch-interval-seconds: 5
+  instance:
+    prefer-ip-address: true
