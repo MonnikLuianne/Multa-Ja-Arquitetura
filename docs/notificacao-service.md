@@ -19,7 +19,7 @@ que o `contestacao-service` usa para validar e encerrar notificações.
 > cabeçalhos `X-User-Id` e `X-User-Role` extraídos do JWT. Registra-se no Eureka com heartbeat a
 > cada 5 s. No detalhe da notificação, consulta a contestação no `contestacao-service` via
 > **OpenFeign**, com o endereço descoberto pelo Eureka e protegido por **Circuit Breaker
-> (Resilience4j)** com timeout de 3 s. Se o outro serviço estiver fora do ar, o detalhe abre do
+> (Resilience4j)** com timeout de 10 s. Se o outro serviço estiver fora do ar, o detalhe abre do
 > mesmo jeito e mostra o aviso "contestações indisponíveis". No sentido contrário, expõe as rotas
 > `/internal/notificacoes/**`, que o `contestacao-service` chama para ler dono, status e prazo e
 > para mudar o status. Essas rotas não têm rota no Gateway.

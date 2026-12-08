@@ -26,7 +26,7 @@ spring:
         config:
           default:
             connect-timeout: 3000
-            read-timeout: 3000
+            read-timeout: 10000
 
 eureka:
   client:
@@ -56,7 +56,7 @@ resilience4j:
   timelimiter:
     configs:
       default:
-        timeout-duration: 3s
+        timeout-duration: 10s
 
 management:
   endpoints:

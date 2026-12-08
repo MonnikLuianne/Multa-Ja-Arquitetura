@@ -18,7 +18,7 @@ administrador**, e atende os requisitos RF-P03, RF-P04 e RF-A05. Também fornece
 > **Comunicação.** Recebe as requisições do API Gateway por HTTP/REST com JSON, com os cabeçalhos
 > `X-User-Id` e `X-User-Role` extraídos do JWT. Registra-se no Eureka com heartbeat a cada 5 s. Chama as
 > rotas internas do `notificacao-service` via **OpenFeign**, com o endereço descoberto no Eureka e
-> protegido por **Circuit Breaker (Resilience4j)** com timeout de 3 s: `GET /internal/notificacoes/{id}`
+> protegido por **Circuit Breaker (Resilience4j)** com timeout de 10 s: `GET /internal/notificacoes/{id}`
 > para ler dono, status e prazo, e `PUT /internal/notificacoes/{id}/status` para mudar a notificação para
 > Contestada ou Encerrada. No sentido contrário, expõe `GET /internal/contestacoes/notificacao/{id}`, sem
 > rota no Gateway.
