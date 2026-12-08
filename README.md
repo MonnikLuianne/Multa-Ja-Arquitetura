@@ -226,7 +226,7 @@ O documento de arquitetura, com o diagrama das partes, as tecnologias e a comuni
 |---|---|
 | Monnik Luianne | Infraestrutura (Eureka, API Gateway, Docker Compose), autenticação e base do frontend |
 | *(nome)* | Microsserviço de notificações e telas do administrador |
-| *(nome)* | Microsserviço de contestações e telas do proprietário |
+| Franciélio Castro | Microsserviço de contestações e telas do proprietário |
 
 <div align="center">
 
