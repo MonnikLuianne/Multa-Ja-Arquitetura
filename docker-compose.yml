@@ -89,15 +89,14 @@ services:
       notificacao-db: { condition: service_healthy }
       eureka-server: { condition: service_started }
 
-  # Integrante 3: descomente quando a pasta contestacao-service tiver o projeto.
-  # contestacao-service:
-  #   build: ./contestacao-service
-  #   environment:
-  #     <<: *servico-env
-  #     DB_URL: jdbc:postgresql://contestacao-db:5432/contestacao_db
-  #   depends_on:
-  #     contestacao-db: { condition: service_healthy }
-  #     eureka-server: { condition: service_started }
+  contestacao-service:
+    build: ./contestacao-service
+    environment:
+      <<: *servico-env
+      DB_URL: jdbc:postgresql://contestacao-db:5432/contestacao_db
+    depends_on:
+      contestacao-db: { condition: service_healthy }
+      eureka-server: { condition: service_started }
 
   # ---------- Frontend (React servido pelo Nginx) ----------
   frontend:
