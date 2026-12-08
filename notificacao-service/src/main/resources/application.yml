@@ -2,6 +2,12 @@ server:
   port: ${SERVER_PORT:8082}
 
 spring:
+  # Prepara na inicialização o que antes só era criado no primeiro pedido: o DispatcherServlet
+  # e o balanceador de carga do contestacao-service. Assim a primeira chamada entre os serviços
+  # não fica lenta logo depois que os containers sobem.
+  mvc:
+    servlet:
+      load-on-startup: 1
   application:
     name: notificacao-service
   datasource:
@@ -19,6 +25,9 @@ spring:
   jackson:
     time-zone: America/Fortaleza
   cloud:
+    loadbalancer:
+      eager-load:
+        clients: contestacao-service
     openfeign:
       circuitbreaker:
         enabled: true
@@ -26,7 +35,7 @@ spring:
         config:
           default:
             connect-timeout: 3000
-            read-timeout: 10000
+            read-timeout: 30000
 
 eureka:
   client:
@@ -49,7 +58,7 @@ resilience4j:
   timelimiter:
     configs:
       default:
-        timeout-duration: 10s
+        timeout-duration: 30s
 
 management:
   endpoints:
