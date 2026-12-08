@@ -230,11 +230,11 @@ Na pasta [`docs/`](docs/):
 
 ## 👥 Equipe
 
-| Integrante | Responsabilidade |
-|---|---|
-| Monnik Luianne | Infraestrutura (Eureka, API Gateway, Docker Compose), autenticação e base do frontend |
-| *(nome)* | Microsserviço de notificações e telas do administrador |
-| Franciélio Castro | Microsserviço de contestações e telas do proprietário |
+| Integrante | E-mail | Responsabilidade |
+|---|---|---|
+| Monnik Luianne Oliveira Nascimento Veloso Barbosa | monnik.barbosa@ufpi.edu.br | Infraestrutura (Eureka, API Gateway, Docker Compose), autenticação e base do frontend |
+| Gabriel Pereira Rego | gabriel.rego@ufpi.edu.br | Microsserviço de notificações e telas do administrador |
+| Franciélio Evangelista dos Santos Castro | francielioevangelista@ufpi.edu.br | Microsserviço de contestações e telas do proprietário |
 
 <div align="center">
 
