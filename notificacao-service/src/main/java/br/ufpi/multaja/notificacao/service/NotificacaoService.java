@@ -102,6 +102,11 @@ public class NotificacaoService {
         }
         try {
             ContestacaoResumo contestacao = contestacaoClient.buscarPorNotificacao(id);
+            // Com dismiss404, o Feign converte o corpo de erro do 404 em um ContestacaoResumo
+            // sem id (status "404"). Isso significa "não há contestação", então vira null.
+            if (contestacao != null && contestacao.id() == null) {
+                contestacao = null;
+            }
             return new NotificacaoDetalheResponse(dados, contestacao, false);
         } catch (ContestacaoIndisponivelException e) {
             return new NotificacaoDetalheResponse(dados, null, true);
