@@ -186,3 +186,10 @@
 .descricao {
   white-space: pre-wrap;
 }
+
+/* RF-A03: indicação de contestação aberta na listagem */
+.contestacao-aberta {
+  color: #1d4ed8;
+  font-weight: 600;
+  white-space: nowrap;
+}

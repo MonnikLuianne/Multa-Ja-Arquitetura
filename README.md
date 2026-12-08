@@ -208,15 +208,23 @@ Todas as rotas passam pelo Gateway (`http://localhost:8080`). Exceto o login, to
 | `POST` | `/api/notificacoes` | Administrador | RF-A02 |
 | `GET` | `/api/notificacoes?unidadeId=&status=` | Administrador / Proprietário | RF-A03, RF-P02 |
 | `GET` | `/api/notificacoes/{id}` | Administrador / dono | RF-A04, RF-P04 |
+| `GET` | `/api/notificacoes/tipos-infracao` | Administrador / Proprietário | apoio ao formulário (RF-A02) |
 | `GET` | `/api/unidades` | Administrador / Proprietário | apoio às telas |
 | `POST` | `/api/contestacoes` | Proprietário | RF-P03 |
 | `PUT` | `/api/contestacoes/{id}/resposta` | Administrador | RF-A05 |
+| `GET` | `/api/contestacoes/{id}` | Administrador / quem contestou | RF-P04 |
+
+As rotas `/internal/**`, usadas só na comunicação entre os microsserviços, não têm rota no Gateway e não ficam acessíveis de fora.
 
 ---
 
 ## 📄 Documentação
 
-O documento de arquitetura, com o diagrama das partes, as tecnologias e a comunicação entre elas, está na pasta [`docs/`](docs/).
+Na pasta [`docs/`](docs/):
+
+- **Documento de Arquitetura** (PDF e Word): diagrama das partes, tecnologias e comunicação entre elas.
+- [`notificacao-service.md`](docs/notificacao-service.md): rotas, regras e decisões do serviço de notificações.
+- [`contestacao-service.md`](docs/contestacao-service.md): rotas, regras e decisões do serviço de contestações.
 
 ---
 

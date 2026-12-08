@@ -103,6 +103,7 @@ export default function NotificacoesAdmin() {
               <th>Data da infração</th>
               <th>Registrada em</th>
               <th>Status</th>
+              <th>Contestação</th>
               <th></th>
             </tr>
           </thead>
@@ -116,6 +117,14 @@ export default function NotificacoesAdmin() {
                 <td>{formatarDataHora(n.dataRegistro)}</td>
                 <td>
                   <StatusBadge status={n.status} />
+                </td>
+                <td>
+                  {/* RF-A03: indicação de contestação aberta (aguardando a análise do síndico) */}
+                  {n.status === 'CONTESTADA' ? (
+                    <span className="contestacao-aberta">● Aberta</span>
+                  ) : (
+                    <span className="texto-suave">—</span>
+                  )}
                 </td>
                 <td>
                   <Link to={`/admin/notificacoes/${n.id}`}>Ver detalhes</Link>
