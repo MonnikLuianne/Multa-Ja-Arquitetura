@@ -222,6 +222,7 @@ As rotas `/internal/**`, usadas só na comunicação entre os microsserviços, n
 
 Na pasta [`docs/`](docs/):
 
+- [**Relatório do projeto (formato SBC)**](docs/MultaJa%20-%20Relatorio%20SBC.pdf): artigo com requisitos, arquitetura, implementação, validação e divisão do trabalho.
 - **Documento de Arquitetura** (PDF e Word): diagrama das partes, tecnologias e comunicação entre elas.
 - [`notificacao-service.md`](docs/notificacao-service.md): rotas, regras e decisões do serviço de notificações.
 - [`contestacao-service.md`](docs/contestacao-service.md): rotas, regras e decisões do serviço de contestações.
