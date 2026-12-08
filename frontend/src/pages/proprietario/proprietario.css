@@ -1,0 +1,126 @@
+/* Telas do proprietário (Integrante 3). Reaproveita as classes genéricas de pages/admin/admin.css
+   (cartao, detalhes, alerta, botao, filtros, voltar...) para manter o mesmo visual do síndico. */
+
+.prop-pagina {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 24px 16px;
+}
+
+.prop-pagina select,
+.prop-pagina textarea {
+  padding: 8px;
+  border: 1px solid #c8c8c8;
+  border-radius: 6px;
+  font: inherit;
+  font-weight: normal;
+}
+
+.prop-pagina textarea {
+  width: 100%;
+  resize: vertical;
+}
+
+.prop-intro {
+  margin: -8px 0 16px;
+}
+
+/* ----- lista ----- */
+
+.prop-lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.prop-item {
+  background: #fff;
+  border: 1px solid #e5e5e5;
+  border-radius: 8px;
+  padding: 14px 18px;
+}
+
+.prop-item-topo {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.prop-item-titulo {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.prop-item-unidade {
+  color: #555;
+  font-size: 0.9rem;
+}
+
+.prop-item-descricao {
+  margin: 8px 0;
+  color: #333;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.prop-item-rodape {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  font-size: 0.9rem;
+}
+
+.prop-item-datas {
+  color: #777;
+}
+
+.prop-item-acoes {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.prazo-aberto {
+  color: #8a5a00;
+  font-weight: 600;
+}
+
+/* ----- detalhe ----- */
+
+.contestacao-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.contestacao-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.contestacao-form p {
+  margin: 0;
+}
+
+@media (max-width: 640px) {
+  .prop-pagina .detalhes {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+
+  .prop-pagina .detalhes dd {
+    margin-bottom: 8px;
+  }
+}
